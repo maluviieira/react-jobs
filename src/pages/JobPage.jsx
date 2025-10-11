@@ -1,37 +1,43 @@
-import {useState, useEffect} from 'react'
-import { useParams } from 'react-router-dom'
-import Spinner from '../components/Spinner'
+// import {useState, useEffect} from 'react'
+import { useParams, useLoaderData } from 'react-router-dom'
 
 const JobPage = () => {
 
     const { id } = useParams();
+    const job = useLoaderData();
 
-    const [job, setJob] = useState(null);
+    // const [job, setJob] = useState(null);
+    // const [loading, setLoading] = useState(true);
 
-    const [loading, setLoading] = useState(true);
+    // useEffect(() => {
+    //     const fetchJob = async () => {
 
-    useEffect(() => {
-        const fetchJob = async () => {
+    //         try {
+    //             const res = await fetch(`/api/jobs/${id}`);
+    //             const data = await res.json();
+    //             setJob(data)
 
-            try {
-                const res = await fetch(`/api/jobs/${id}`);
-                const data = await res.json();
-                setJob(data)
+    //         } catch (error) {
+    //             console.log('error fetching data', error);
 
-            } catch (error) {
-                console.log('error fetching data', error);
+    //         } finally {
+    //             setLoading(false);
+    //         }
 
-            } finally {
-                setLoading(false);
-            }
+    //     }
+    //     fetchJob();
+    // }, [])
 
-        }
-        fetchJob();
-    }, [])
   return (
-    loading ? <Spinner /> : (<h1>{job.title}</h1>)
+    (<h1>{job.title}</h1>)
   )
 }
 
+const jobLoader = async ({params}) => {
+    const res = await fetch(`/api/jobs/${params.id}`);
+    const data = await res.json();
+    return data;
+}
 
-export default JobPage
+
+export {JobPage as default, jobLoader}
