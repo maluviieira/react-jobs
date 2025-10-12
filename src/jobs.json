@@ -83,20 +83,6 @@
         "contactEmail": "contact@ipsumlorem.com",
         "contactPhone": "555-555-5555"
       }
-    },
-    {
-      "id": "0216",
-      "title": "teste 1",
-      "type": "Full-time",
-      "location": "porto",
-      "description": "emprego muito legal",
-      "salary": "$100K - 125K",
-      "company": {
-        "name": "empresa 1",
-        "description": "empresa muito maneira",
-        "contactEmail": "fsd@fsd.fds",
-        "contactPhone": "99999999"
-      }
     }
   ]
 }
